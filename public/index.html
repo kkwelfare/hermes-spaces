@@ -1,0 +1,40 @@
+<!doctype html>
+<html class="THEME_CLASS" lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#101923" />
+    <title>APP_NAME</title>
+    <link rel="apple-touch-icon" href="/192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/chat.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="/192.png" width="42" height="42" alt="" />
+      <div>APP_NAME<small>Spaces</small></div>
+      <button id="refresh" aria-label="履歴を更新">↻</button>
+    </header>
+    <dialog>
+      <label>Spaces token <input type="password" autocomplete="off" /></label
+      ><button id="login">→</button>
+    </dialog>
+    <main id="log" role="log" aria-label="会話"></main>
+    <footer>
+      <div role="status" id="status"></div>
+      <form>
+        <textarea
+          rows="1"
+          aria-label="メッセージ"
+          placeholder="メッセージ"
+          maxlength="8000"
+        ></textarea
+        ><button id="send" aria-label="送信" disabled>↑</button>
+      </form>
+    </footer>
+  </body>
+</html>

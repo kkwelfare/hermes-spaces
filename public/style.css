@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  background: #101923;
+  color: #f6f1e7;
+  color-scheme: dark;
+  font:
+    16px/1.7 system-ui,
+    sans-serif;
+}
+body {
+  margin: auto;
+  max-width: 740px;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top) 16px max(14px, env(safe-area-inset-bottom));
+}
+header,
+form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  font:
+    23px Georgia,
+    serif;
+  padding: 14px 0;
+  border-bottom: 1px solid #ffffff18;
+}
+small {
+  font: 12px system-ui;
+  color: #b1bfce;
+  margin-left: 10px;
+}
+button {
+  margin-left: auto;
+  background: transparent;
+  color: #e5c595;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 25px;
+  flex: none;
+  cursor: pointer;
+}
+main {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 0;
+}
+article {
+  width: fit-content;
+  max-width: 96%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 16px 0 24px;
+}
+article:not(.me):before {
+  content: "ASSISTANT";
+  display: block;
+  color: #e5c595;
+  letter-spacing: 2px;
+  font: 12px Georgia;
+  margin-bottom: 6px;
+}
+.me {
+  max-width: 86%;
+  background: #293e51;
+  border-radius: 20px 20px 4px 20px;
+  padding: 10px 16px;
+  margin-left: auto;
+}
+section {
+  text-align: center;
+  margin-top: 20dvh;
+  color: #efd2a7;
+  font:
+    22px/2 Georgia,
+    serif;
+}
+section img {
+  display: block;
+  width: 94px;
+  margin: auto;
+}
+form {
+  background: #1b2937;
+  border: 1px solid #ffffff24;
+  border-radius: 26px;
+  padding: 6px 6px 6px 16px;
+  align-items: end;
+}
+form:focus-within {
+  border-color: #e5c595;
+}
+textarea {
+  background: none;
+  resize: none;
+  color: inherit;
+  min-width: 0;
+  flex: 1;
+  font: inherit;
+  border: 0;
+  outline: none;
+  padding: 8px 0;
+  max-height: 25dvh;
+}
+#send {
+  background: #e5c595;
+  color: #152331;
+}
+#send:disabled {
+  opacity: 0.42;
+}
+#status {
+  font-size: 13px;
+  color: #edcfab;
+  text-align: center;
+  padding: 5px;
+}
+dialog {
+  background: #1b2937;
+  color: white;
+  border: 1px solid #e5c595;
+  border-radius: 20px;
+  max-width: 92vw;
+}
+dialog input {
+  font-size: 16px;
+  max-width: 100%;
+  display: block;
+}
+dialog::backdrop {
+  background: #0009;
+}
+.light {
+  background: #fcf9f2;
+  color: #212939;
+  color-scheme: light;
+}
+.light .me,
+.light form {
+  background: #e1e9f1;
+}
+.light button,
+.light small,
+.light section,
+.light article:not(.me):before,
+.light #status {
+  color: #78552d;
+}
