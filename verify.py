@@ -14,20 +14,38 @@ from bridge import create
 
 async def test(tmp):
     seen = []
+    payloads = []
 
     async def echo(r):
         data = await r.json()
+        payloads.append(data)
         seen.append(r.headers["X-Hermes-Session-Id"])
         await asyncio.sleep(0.15)
         return web.json_response(
             {
                 "choices": [
-                    {"message": {"content": "echo: " + data["messages"][0]["content"]}}
+                    {
+                        "message": {
+                            "content": "echo: "
+                            + str(data["messages"][0]["content"])[:40]
+                        }
+                    }
+                ]
+            }
+        )
+
+    async def options(r):
+        return web.json_response(
+            {
+                "providers": [
+                    {"slug": "fixture", "authenticated": True, "models": ["demo"]},
+                    {"slug": "disabled", "models": ["hidden"]},
                 ]
             }
         )
 
     stub = web.Application()
+    stub.router.add_get("/api/model/options", options)
     stub.router.add_post("/v1/chat/completions", echo)
     token = secrets.token_urlsafe(32)
     async with TestServer(stub) as upstream, ClientSession() as c:
@@ -60,13 +78,33 @@ async def test(tmp):
                 )
             ).status == 403
             assert (await c.get(url, headers=h)).status == 200 and not seen
+            assert (await c.get(base + "api/home")).status == 403
+            home = await (await c.get(base + "api/home", headers=h)).json()
+            assert home["health"] is home["weather"] is None and [
+                m["id"] for m in home["models"]
+            ] == ["default", "fixture:demo"]
+            for extra in (
+                {"model": "unlisted"},
+                {"images": ["https://example.invalid/photo"]},
+            ):
+                assert (
+                    await c.post(
+                        url,
+                        headers=h,
+                        json={"text": "test", "id": str(uuid.uuid4()), **extra},
+                    )
+                ).status == 400
             print("auth, origin, no chat on open: PASS")
             await browser(c, tmp, base, h, seen)
+            assert (
+                payloads[0]["model"] == "demo" and payloads[0]["provider"] == "fixture"
+            )
+            assert payloads[2]["messages"][0]["content"][0]["type"] == "image_url"
             body = {"id": str(uuid.uuid4()), "text": "test"}
             for _ in range(2):
                 assert (await c.post(url, headers=h, json=body)).status == 202
             await asyncio.sleep(0.35)
-            assert len(seen) == 3 and len(set(seen)) == 1
+            assert len(seen) == 4 and len(set(seen)) == 1
             print("duplicate suppressed, one session: PASS")
 
 
@@ -129,6 +167,16 @@ async def browser(c, tmp, base, h, seen):
             assert not seen and await js('document.querySelector("section")!==null'), (
                 await js("document.body.innerText")
             )
+            assert await js(
+                'sheetReady && document.querySelector("#btn-health").hidden'
+            )
+            assert await js(
+                'document.querySelector("#btn-pet").click();happyUntil>performance.now()'
+            )
+            assert await js('tabChat.click();document.body.dataset.tab==="chat"')
+            assert await js(
+                'tabHome.click();showModelSheet();document.querySelectorAll(".model-opt")[1].click();selectedModel==="fixture:demo"'
+            )
             for i in range(2):
                 await js(
                     f'input.value="こんにちは{i}";input.dispatchEvent(new Event("input"));send.click()'
@@ -143,6 +191,14 @@ async def browser(c, tmp, base, h, seen):
                     i + 1
                 )
                 assert await js("document.documentElement.scrollWidth<=390")
+            assert await js(
+                'pendingImages.push(chickCanvas.toDataURL("image/jpeg"));controls();send.click();true'
+            )
+            await asyncio.sleep(2.2)
+            assert await js(
+                'document.querySelector(".msg-images img").naturalWidth===32'
+            )
+            print("Sprite, interaction, model, image: PASS")
             print("Chrome 390px / 2 echo turns / reload / layout: PASS")
     finally:
         proc.terminate()

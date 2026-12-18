@@ -1,0 +1,416 @@
+<!doctype html>
+<html class="THEME_CLASS" lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#d9c6ac" />
+    <title>APP_NAME</title>
+    <link rel="apple-touch-icon" href="/192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/style.css?v=9" />
+    <script defer src="/chat.js?v=9"></script>
+  </head>
+  <body data-tab="home">
+    <dialog>
+      <label>Spaces token <input type="password" autocomplete="off" /></label
+      ><button id="login">→</button>
+    </dialog>
+
+    <!-- Warm Cozy Room Background -->
+    <div class="room-bg" aria-hidden="true">
+      <svg
+        viewBox="0 0 390 844"
+        preserveAspectRatio="xMidYMid slice"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="wall-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8dccb" />
+            <stop offset="56%" stop-color="#d8c3a5" />
+            <stop offset="100%" stop-color="#c3a480" />
+          </linearGradient>
+          <linearGradient id="floor-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b98e62" />
+            <stop offset="100%" stop-color="#8b623c" />
+          </linearGradient>
+          <radialGradient id="sun-glow" cx="25%" cy="22%" r="58%">
+            <stop offset="0%" stop-color="#fff9eb" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#fff2d6" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <!-- Wall -->
+        <rect width="390" height="580" fill="url(#wall-grad)" />
+        <!-- Subtle sunlight beam -->
+        <rect width="390" height="580" fill="url(#sun-glow)" />
+        <!-- Soft window frame on left -->
+        <rect
+          x="-12"
+          y="135"
+          width="108"
+          height="215"
+          rx="14"
+          fill="#f7efe1"
+          opacity="0.65"
+        />
+        <rect
+          x="-4"
+          y="145"
+          width="90"
+          height="195"
+          rx="10"
+          fill="#fffaf0"
+          opacity="0.72"
+        />
+        <line
+          x1="40"
+          y1="145"
+          x2="40"
+          y2="340"
+          stroke="#d9c2a3"
+          stroke-width="5"
+          opacity="0.7"
+        />
+        <line
+          x1="-4"
+          y1="242"
+          x2="86"
+          y2="242"
+          stroke="#d9c2a3"
+          stroke-width="5"
+          opacity="0.7"
+        />
+        <!-- Wall shelf on upper right -->
+        <rect
+          x="278"
+          y="214"
+          width="120"
+          height="10"
+          rx="4"
+          fill="#a87b4f"
+          opacity="0.75"
+        />
+        <rect
+          x="304"
+          y="182"
+          width="16"
+          height="32"
+          rx="3"
+          fill="#c98850"
+          opacity="0.72"
+        />
+        <rect
+          x="323"
+          y="188"
+          width="14"
+          height="26"
+          rx="3"
+          fill="#89a186"
+          opacity="0.72"
+        />
+        <circle cx="352" cy="202" r="12" fill="#e9d7bc" opacity="0.8" />
+        <!-- Wainscoting / Baseboard -->
+        <rect y="468" width="390" height="16" fill="#c6a682" />
+        <!-- Wooden floor -->
+        <rect y="484" width="390" height="360" fill="url(#floor-grad)" />
+        <line
+          x1="0"
+          y1="538"
+          x2="390"
+          y2="538"
+          stroke="#9e7248"
+          stroke-width="1.2"
+          opacity="0.45"
+        />
+        <line
+          x1="0"
+          y1="604"
+          x2="390"
+          y2="604"
+          stroke="#895f38"
+          stroke-width="1.2"
+          opacity="0.45"
+        />
+        <line
+          x1="0"
+          y1="678"
+          x2="390"
+          y2="678"
+          stroke="#754f2d"
+          stroke-width="1.2"
+          opacity="0.45"
+        />
+        <!-- Cozy round rug under character -->
+        <ellipse
+          cx="195"
+          cy="524"
+          rx="134"
+          ry="38"
+          fill="#ebd9be"
+          opacity="0.9"
+        />
+        <ellipse
+          cx="195"
+          cy="524"
+          rx="116"
+          ry="30"
+          fill="none"
+          stroke="#cfb088"
+          stroke-width="2"
+          stroke-dasharray="6 6"
+          opacity="0.75"
+        />
+        <!-- Potted plant on right -->
+        <g opacity="0.88" transform="translate(0,-66)">
+          <ellipse
+            cx="348"
+            cy="528"
+            rx="18"
+            ry="34"
+            transform="rotate(-18 348 528)"
+            fill="#6f8e67"
+          />
+          <ellipse
+            cx="364"
+            cy="524"
+            rx="16"
+            ry="32"
+            transform="rotate(14 364 524)"
+            fill="#7fa174"
+          />
+          <ellipse
+            cx="332"
+            cy="538"
+            rx="14"
+            ry="26"
+            transform="rotate(-34 332 538)"
+            fill="#5c7a56"
+          />
+          <path
+            d="M332 548 L368 548 L362 586 C361 591 339 591 338 586 Z"
+            fill="#c88d61"
+          />
+          <rect x="329" y="543" width="42" height="9" rx="4" fill="#d89d70" />
+        </g>
+        <!-- Soft cushion on left -->
+        <ellipse
+          cx="52"
+          cy="510"
+          rx="34"
+          ry="18"
+          fill="#d8a878"
+          opacity="0.82"
+        />
+        <ellipse
+          cx="52"
+          cy="506"
+          rx="28"
+          ry="13"
+          fill="#e5be94"
+          opacity="0.7"
+        />
+      </svg>
+    </div>
+
+    <!-- HOME VIEW -->
+    <section
+      id="home-view"
+      class="home-view"
+      data-state="idle"
+      aria-label="ホーム画面"
+    >
+      <!-- Top Widgets: Clock & Weather -->
+      <div class="top-widgets">
+        <div class="widget-card clock-card">
+          <div id="clock-date" class="widget-sub">--月--日</div>
+          <div id="clock-time" class="clock-time">--:--</div>
+        </div>
+        <button
+          id="weather-card"
+          type="button"
+          class="widget-card weather-card"
+          aria-label="天気の詳細を見る"
+        >
+          <div class="weather-now">
+            <span id="weather-icon" class="weather-icon" aria-hidden="true"
+              >☀</span
+            >
+            <span id="weather-temp" class="weather-temp">--°</span>
+          </div>
+          <div id="weather-lines" class="weather-lines">
+            <div>読み込み中…</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Middle Stage: Left Shortcuts + Center Animated Chick + Right Shortcuts -->
+      <div class="stage-middle">
+        <div class="side-rail left-rail">
+          <button
+            id="btn-weather"
+            type="button"
+            class="orb-btn"
+            aria-label="天気"
+          >
+            <span class="orb-circle">☀</span>
+            <span class="orb-label">天気</span>
+          </button>
+          <button
+            id="btn-health"
+            hidden
+            type="button"
+            class="orb-btn"
+            aria-label="健康"
+          >
+            <span class="orb-circle">♡</span>
+            <span class="orb-label">健康</span>
+          </button>
+          <button
+            id="btn-pet"
+            type="button"
+            class="orb-btn"
+            aria-label="なでる"
+          >
+            <span class="orb-circle">♪</span>
+            <span class="orb-label">なでる</span>
+          </button>
+        </div>
+
+        <div
+          id="chick-wrap"
+          class="chick-wrap"
+          role="button"
+          tabindex="0"
+          aria-label="ドット絵ひよこAPP_NAMEをタップ"
+        >
+          <div id="chick-mover" class="chick-mover">
+            <div class="chick-shadow" aria-hidden="true"></div>
+            <canvas
+              id="chick-canvas"
+              class="chick-canvas"
+              width="32"
+              height="32"
+              aria-hidden="true"
+            ></canvas>
+          </div>
+        </div>
+
+        <div class="side-rail right-rail">
+          <button
+            id="btn-model"
+            type="button"
+            class="orb-btn"
+            aria-label="モデルを選択"
+          >
+            <span class="orb-circle">◈</span>
+            <span id="model-orb-label" class="orb-label">モデル</span>
+          </button>
+          <button
+            id="btn-history"
+            type="button"
+            class="orb-btn"
+            aria-label="会話履歴"
+          >
+            <span class="orb-circle">≡</span>
+            <span class="orb-label">履歴</span>
+          </button>
+          <button id="refresh" type="button" class="orb-btn" aria-label="更新">
+            <span class="orb-circle">↻</span>
+            <span class="orb-label">更新</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Latest Speech Card overlaying lower room -->
+      <div id="speech" class="speech-card" role="status" aria-live="polite">
+        <div class="speech-head">
+          <span class="speech-name">APP_NAME</span>
+          <span id="stage-badge" class="stage-badge">待機中</span>
+          <span id="model-pill" class="model-pill">自動</span>
+          <span id="stage-hint" class="stage-hint">タップで全文</span>
+        </div>
+        <div id="speech-body" class="speech-body">
+          <div id="speech-text" class="speech-text">
+            お呼びですか？ ご用件をお聞かせください。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT HISTORY VIEW -->
+    <div id="chat-view" class="chat-view">
+      <div class="chat-header">
+        <span class="chat-title">APP_NAME との会話履歴</span>
+        <button
+          id="refresh-chat"
+          type="button"
+          class="chat-refresh"
+          aria-label="履歴を更新"
+        >
+          ↻
+        </button>
+      </div>
+      <main id="log" role="log" aria-label="会話履歴"></main>
+    </div>
+
+    <!-- Info Sheet (Weather / Health) -->
+    <div id="sheet-backdrop" class="sheet-backdrop" hidden>
+      <div
+        class="sheet-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheet-title"
+      >
+        <div class="sheet-head">
+          <span id="sheet-title" class="sheet-title">情報</span>
+          <button
+            id="sheet-close"
+            type="button"
+            class="sheet-close"
+            aria-label="閉じる"
+          >
+            ×
+          </button>
+        </div>
+        <div id="sheet-body" class="sheet-body"></div>
+      </div>
+    </div>
+
+    <!-- Composer + Bottom Navigation -->
+    <footer class="dock">
+      <div role="status" id="status"></div>
+      <div id="previews" class="previews" aria-label="添付画像"></div>
+      <form>
+        <input id="file" type="file" accept="image/*" multiple hidden />
+        <button id="attach" type="button" aria-label="画像を添付">+</button>
+        <textarea
+          rows="1"
+          aria-label="メッセージ"
+          placeholder="ひよこに話しかける"
+          maxlength="8000"
+        ></textarea>
+        <button id="send" type="submit" aria-label="送信" disabled>↑</button>
+      </form>
+      <nav class="tabbar" aria-label="画面切替">
+        <button
+          id="tab-home"
+          type="button"
+          class="tab-btn active"
+          aria-pressed="true"
+        >
+          ホーム
+        </button>
+        <button
+          id="tab-chat"
+          type="button"
+          class="tab-btn"
+          aria-pressed="false"
+        >
+          会話履歴
+        </button>
+      </nav>
+    </footer>
+  </body>
+</html>

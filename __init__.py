@@ -2,6 +2,16 @@
 
 
 def setup(parser):
+    parser.add_argument("--template", choices=["default", "classic"], default="default")
+    parser.add_argument(
+        "--weather",
+        nargs=2,
+        type=float,
+        metavar=("LAT", "LON"),
+        help="Opt in to Open-Meteo weather",
+    )
+    parser.add_argument("--area", default="地域", help="Weather label")
+    parser.add_argument("--health-file", help="Private JSON with latest measurements")
     parser.add_argument("--port", type=int, default=9136)
     parser.add_argument("--origin", help="Exact browser origin, without trailing slash")
     parser.add_argument("--name", default="Hermes")
